@@ -46,7 +46,32 @@ Cross-check with Nielsen's 10 heuristics (skill `nielsen-heuristics-audit`) for 
 - `prefers-reduced-motion` respected; status messages in a live region
 Full criteria: skill `wcag-accessibility-audit` (its 4.1.1 Parsing is obsolete in WCAG 2.2: skip it).
 
-### 4. Read every word as the user
+### 4. Check for disabilities beyond the checklist
+WCAG conformance on paper is not enough; picture each of these people doing the task:
+- **Blind (screen reader: Orca, TalkBack, VoiceOver, NVDA)**: write out, for one key task, what the
+  screen reader would announce in reading and Tab order (name, role, state of each element).
+  Flag confusing order, repeated or empty names ("bouton, bouton"), icons read as file names,
+  visual-only cues (position, colour, "click on the right"), focus lost after an action or a dialog,
+  dynamic changes not announced.
+- **Low vision**: zoom 200 % and 400 % (reflow at 320 px), text spacing, nothing clipped or overlapping,
+  no text in images, focus and hover indicators still visible when zoomed.
+- **Colour-blind**: list every colour that carries meaning (status, LEDs, errors/success, charts,
+  links) and check it in deuteranopia, protanopia and tritanopia: say which pairs become
+  indistinguishable and add a second cue (text, icon, shape, pattern). Real device colours shown
+  on screen (e.g. LEDs) must also be named in text.
+- **High-contrast and forced-colours modes** (`forced-colors`, `prefers-contrast`): borders, focus,
+  icons and custom controls must not disappear when the system replaces colours; SVG and
+  background-image icons need a fallback.
+- **Deaf or hard of hearing**: anything the product says or plays (voice, sounds, alerts) has a text
+  equivalent the user can read on screen (what was said, what will be said, what a sound means).
+- **Motor**: every action by keyboard and by a single tap, no time limits without extension, no
+  precise gestures, generous spacing between adjacent targets.
+- **Cognitive**: one main action per screen, steps numbered, no need to remember information from
+  another page, plain words, errors explained with the fix.
+When the code alone cannot settle a point, say so and name the real test to run (axe-core or
+Lighthouse on the rendered page, a pass with a screen reader, a colour-blindness simulator).
+
+### 5. Read every word as the user
 - Plain language, no internal names, codes or English leftovers in a French interface
 - Error messages say what happened and what to do next, in one or two sentences
 - Destructive actions are confirmed and, where possible, reversible
@@ -60,6 +85,7 @@ For each finding:
 ## Finding: [short title]
 **Task**: [the user task and the action where it breaks]
 **Criterion**: [Bastien & Scapin criterion, Nielsen heuristic #, or WCAG x.y.z]
+**Who is affected**: [novice, blind, low vision, colour-blind, deaf, motor, cognitive, everyone]
 **Severity**: [4 Blocking / 3 Major / 2 Minor / 1 Cosmetic]
 **What the user experiences**: [in their words: "I don't know what to press", "did it save?"]
 **Location**: file:line (verified)
