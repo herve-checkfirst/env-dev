@@ -1,12 +1,14 @@
 ---
-description: Revue de code par les personas (Einstein, Grammarian, Paranoid, Rigorous, Sceptic, et Rustacean pour du Rust) et synthèse
+description: Revue de code par les personas (Einstein, Grammarian, Paranoid, Rigorous, Sceptic, plus Rustacean pour du Rust et Ergonome pour l'interface) et synthèse
 argument-hint: [fichiers, dossier, commit ou PR — par défaut les changements en cours]
 ---
 
 Fais une revue de code complète avec les cinq personas définies dans `~/.claude/commands/` :
 `einstein.md` (complexité), `grammarian.md` (clarté du code et de la doc), `paranoid.md` (sécurité),
 `rigorous.md` (cohérence) et `sceptic.md` (tests et cas limites). Si la cible contient du Rust
-(`*.rs`, `Cargo.toml`), ajoute une sixième persona : `rustacean.md` (sûreté et idiomes Rust).
+(`*.rs`, `Cargo.toml`), ajoute la persona `rustacean.md` (sûreté et idiomes Rust). Si elle touche
+ce que voit ou fait l'utilisateur (gabarits, HTML, CSS, JS côté navigateur, formulaires, messages,
+libellés, documentation de tâches), ajoute la persona `ergonome.md` (expérience utilisateur et ergonomie).
 
 Cible : $ARGUMENTS
 Si aucune cible n'est donnée, prends les changements en cours du dépôt (`git diff HEAD` et les fichiers non suivis) ;
