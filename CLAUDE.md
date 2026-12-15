@@ -100,3 +100,6 @@ with it.
 - `/einstein` - Tracks unnecessary complexity
 - `/paranoid` - Tracks security issues in code
 - `/grammarian` - Checks code and documentation quality
+- `/rustacean` - Reviews Rust code - ownership, safety, idioms, async, cross-compilation
+- `/ergonome` - Reviews user experience and ergonomics - assumes the user is a novice who will get lost
+- `/revue` - Runs every persona in parallel and writes a synthesis in French

@@ -246,6 +246,7 @@ claude
 .
 ├── .claude/            # Versioned: visible in commits and on GitHub
 │   ├── commands/       # Custom Claude agents
+│   ├── skills/         # UX evaluation skills (pinned copies, see PROVENANCE.md)
 │   ├── safe-setup/     # Docker configuration
 │   ├── tasks/          # Task management (todo, done, analyzed, hold-on, abandoned)
 │   └── settings.json   # Claude permissions
@@ -269,3 +270,11 @@ Invoke these agents with `/name` in Claude Code:
 - `/einstein` - Tracks unnecessary complexity
 - `/paranoid` - Security audit
 - `/grammarian` - Code and documentation quality
+- `/rustacean` - Rust review: safety, idioms, ARMv6 cross-compilation
+- `/ergonome` - Novice user experience: task walkthrough, Bastien & Scapin criteria, Nielsen, WCAG 2.2 AA
+- `/revue` - Every persona in parallel plus a synthesis in French (Rustacean for Rust, Ergonome for the interface)
+
+Ergonome relies on three evaluation skills in `.claude/skills/` (`cognitive-walkthrough`,
+`nielsen-heuristics-audit`, `wcag-accessibility-audit`), copied from
+[mastepanoski/claude-skills](https://github.com/mastepanoski/claude-skills) at a pinned commit (MIT licence,
+provenance in each `PROVENANCE.md`).
